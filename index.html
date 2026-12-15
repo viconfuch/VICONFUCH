@@ -204,6 +204,58 @@
             border-radius: 2px;
         }
 
+        .grupo-banner {
+            text-align: center;
+            color: var(--blanco);
+            border-radius: 12px;
+            padding: 1.8rem 1.5rem;
+            margin: 3rem auto 2rem;
+            max-width: 900px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .grupo-banner-silla {
+            background: linear-gradient(135deg, #5a7a5a, #a8d5a8);
+        }
+
+        .grupo-banner-particular {
+            background: linear-gradient(135deg, #6b6b6b, #9a9a9a);
+        }
+
+        .grupo-banner-icono {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .grupo-banner h3 {
+            color: var(--blanco);
+            font-size: 1.7rem;
+            margin: 0 0 0.6rem;
+        }
+
+        .grupo-banner p {
+            color: var(--blanco);
+            font-size: 1.05rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .grupo-banner {
+                padding: 1.3rem 1rem;
+                margin: 2rem auto 1.5rem;
+            }
+
+            .grupo-banner h3 {
+                font-size: 1.3rem;
+            }
+
+            .grupo-banner p {
+                font-size: 0.95rem;
+            }
+        }
+
         .frase-destacada {
             background: linear-gradient(135deg, rgba(90, 122, 90, 0.08), rgba(168, 213, 168, 0.12));
             border-left: 4px solid var(--verde-bosque);
@@ -1198,7 +1250,11 @@
     <section class="servicios-section" id="servicios">
         <h2 class="section-title">Nuestros Servicios</h2>
         
-        <h3 style="text-align: center; color: var(--verde-bosque); margin-bottom: 2rem; margin-top: 2rem;">Para Instituciones (Silla Ergonómica)</h3>
+        <div class="grupo-banner grupo-banner-silla">
+            <span class="grupo-banner-icono">🪑</span>
+            <h3>Para Instituciones (Silla Ergonómica)</h3>
+            <p>Atención a grupos en empresas, colegios, centros de salud y eventos. Servicio solo para instituciones, no para domicilios particulares.</p>
+        </div>
         
         <div class="frase-destacada">
             <p>"El bienestar laboral no es un beneficio extra; es una forma de reconocer a las personas que hacen posible el trabajo diario de una organización."</p>
@@ -1238,7 +1294,11 @@
             </div>
         </div>
 
-        <h3 style="text-align: center; color: var(--verde-bosque); margin-bottom: 2rem; margin-top: 3rem;">Para Particulares (Camilla de Masajes)</h3>
+        <div class="grupo-banner grupo-banner-particular">
+            <span class="grupo-banner-icono">🛏️</span>
+            <h3>Para Particulares (Camilla de Masajes)</h3>
+            <p>Masaje a domicilio para personas, en la comodidad de tu hogar.</p>
+        </div>
         <div class="servicios-grid">
             <div class="servicio-card">
                 <h3>🌳 Raíces</h3>
