@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservar hora | VICONFUCH Masajes</title>
+<style>
+:root{--vb:#5a7a5a;--vm:#a8d5a8;--pl:#6b6b6b;--gc:#f5f5f5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--gc);color:var(--pl);line-height:1.6;overflow-x:hidden}
+header{background:linear-gradient(135deg,var(--vb),var(--vm));padding:.8rem 1rem;text-align:center}
+header a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:.7rem}
+header img{height:52px;background:#fff;border-radius:8px;padding:4px}
+main{max-width:680px;margin:1.5rem auto;padding:0 1rem}
+.card{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 2px 12px rgba(90,122,90,.15);margin-bottom:1.2rem;border-top:4px solid var(--vm)}
+h1{color:var(--vb);font-size:1.6rem;margin-bottom:.3rem}
+h2{color:var(--vb);font-size:1.15rem;margin-bottom:.8rem}
+label{font-weight:600;font-size:.9rem;display:block;margin-bottom:.2rem}
+select,input,textarea{width:100%;padding:.7rem;border:1px solid #ccc;border-radius:8px;font:inherit;margin-bottom:.9rem}
+select:focus,input:focus,textarea:focus,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--vm);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{padding:.6rem .9rem;border:2px solid var(--vm);background:#fff;color:var(--vb);border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
+.opt.sel{background:var(--vb);border-color:var(--vb);color:#fff}
+.btn{width:100%;padding:.9rem;border:0;border-radius:8px;background:linear-gradient(135deg,var(--vb),var(--vm));color:#fff;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.msg{padding:1rem;border-radius:8px;margin-bottom:1.2rem}
+.ok{background:#e6f4e6;color:#2d5a2d}.err{background:#fdecea;color:#8a1f1f}.demo{background:#fff3cd;color:#6b5400}
+.resumen{background:#eef6ee;border-radius:8px;padding:.8rem 1rem;margin-bottom:1rem;color:var(--vb);font-weight:600}
+.hide{display:none}
+a.wsp{color:var(--vb);font-weight:700}
+</style>
+</head>
+<body>
+<header><a href="index.html"><img src="logo.png" alt="VICONFUCH Masajes"><span>Volver al sitio</span></a></header>
+<main>
+  <div class="card">
+    <h1>Reservar hora</h1>
+    <p>Masaje a domicilio en Viña del Mar y Valparaíso. Se reserva con al menos 48 horas de anticipación y hasta 2 semanas adelante.</p>
+  </div>
+  <div id="demo" class="msg demo hide">Modo demostración: estos horarios son de ejemplo y las reservas no se guardan.</div>
+  <div class="card">
+    <h2>1. Elige el masaje</h2>
+    <select id="serv" aria-label="Servicio"></select>
+    <p id="info"></p>
+  </div>
+  <div class="card">
+    <h2>2. Elige día y hora</h2>
+    <div id="dias" class="opts"></div>
+    <div id="horas" class="opts" style="margin-top:1rem"></div>
+  </div>
+  <form id="f" class="card hide">
+    <h2>3. Tus datos</h2>
+    <div id="sel" class="resumen"></div>
+    <label for="nombre">Nombre completo</label><input id="nombre" required maxlength="80" autocomplete="name">
+    <label for="tel">Teléfono o WhatsApp</label><input id="tel" type="tel" required maxlength="25" autocomplete="tel">
+    <label for="mail">Correo electrónico</label><input id="mail" type="email" required maxlength="100" autocomplete="email">
+    <label for="dir">Dirección</label><input id="dir" required maxlength="150" autocomplete="street-address">
+    <label for="com">Comuna</label>
+    <select id="com" required><option value="">Elige la comuna</option><option>Viña del Mar</option><option>Valparaíso</option></select>
+    <label for="ind">Detalles o indicaciones para llegar</label><textarea id="ind" rows="2" maxlength="300"></textarea>
+    <label for="obs">Observaciones (opcional)</label><textarea id="obs" rows="2" maxlength="300" placeholder="Por ejemplo: alguna molestia o si es adulto mayor"></textarea>
+    <input id="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button class="btn" id="enviar" type="submit">Confirmar reserva</button>
+  </form>
+  <div id="res"></div>
+</main>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbzqy1AclIrVaNTooOe2Uu6TAWIV3JGqiyGy_glEZ3QLH_q0bXPLC8xRQDcFNL-b4uYA2w/exec'; // URL de Google Apps Script
+const S = {
+  raices: ['Raíces, tren inferior', '50 minutos', '$30.000'],
+  canelo: ['Canelo, tren superior', '50 minutos', '$35.000'],
+  alerce: ['Alerce, cuerpo completo', '90 minutos', '$45.000']
+};
+const $ = id => document.getElementById(id);
+const sv = $('serv');
+let dias = [], sel = {};
+for (const k in S) sv.innerHTML += `<option value="${k}">${S[k][0]}</option>`;
+const q = new URLSearchParams(location.search).get('servicio');
+if (S[q]) sv.value = q;
+if (!API) $('demo').classList.remove('hide');
+
+const fmt = f => new Date(f + 'T12:00:00').toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+const nota = (t, c) => $('res').innerHTML = `<div class="msg ${c}">${t}</div>`;
+
+function demo() {
+  const r = [];
+  for (let i = 2; i <= 14; i++) {
+    const d = new Date(Date.now() + i * 864e5), w = d.getDay();
+    if ([1, 2, 3, 4, 6].includes(w)) r.push({ fecha: d.toISOString().slice(0, 10), horas: ['09:00', '10:00', '11:00', '12:00', '15:00'] });
+  }
+  return r;
+}
+
+async function cargar() {
+  const k = sv.value;
+  sel = {}; $('f').classList.add('hide'); $('horas').innerHTML = ''; $('res').innerHTML = '';
+  $('info').textContent = S[k][1] + ' · ' + S[k][2];
+  $('dias').textContent = 'Cargando horarios…';
+  try { dias = API ? (await (await fetch(API + '?servicio=' + k)).json()).dias : demo(); } catch (e) { dias = null; }
+  if (!dias) { $('dias').textContent = 'No pudimos cargar los horarios. Inténtalo de nuevo o escríbenos por WhatsApp.'; return; }
+  $('dias').textContent = dias.length ? '' : 'No hay horarios disponibles por ahora. Escríbenos por WhatsApp.';
+  dias.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.textContent = fmt(d.fecha);
+    b.onclick = () => elegirDia(i, b);
+    $('dias').appendChild(b);
+  });
+}
+
+function marcar(cont, b) {
+  cont.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+  b.classList.add('sel');
+}
+
+function elegirDia(i, b) {
+  marcar($('dias'), b);
+  sel = { fecha: dias[i].fecha }; $('f').classList.add('hide'); $('horas').innerHTML = '';
+  dias[i].horas.forEach(h => {
+    const x = document.createElement('button');
+    x.type = 'button'; x.className = 'opt'; x.textContent = h + ' hrs';
+    x.onclick = () => {
+      marcar($('horas'), x); sel.hora = h;
+      $('sel').textContent = S[sv.value][0] + ' · ' + fmt(sel.fecha) + ' a las ' + h + ' hrs · ' + S[sv.value][2];
+      $('f').classList.remove('hide'); $('f').scrollIntoView({ behavior: 'smooth' });
+    };
+    $('horas').appendChild(x);
+  });
+}
+
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('enviar'); btn.disabled = true; btn.textContent = 'Reservando…';
+  const body = { servicio: sv.value, fecha: sel.fecha, hora: sel.hora, nombre: $('nombre').value, telefono: $('tel').value,
+    email: $('mail').value, direccion: $('dir').value, comuna: $('com').value, indicaciones: $('ind').value,
+    observaciones: $('obs').value, web: $('web').value };
+  try {
+    const r = API ? await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })).json() : { ok: true };
+    if (r.ok) {
+      $('f').classList.add('hide'); $('dias').innerHTML = ''; $('horas').innerHTML = '';
+      nota(`<strong>¡Reserva confirmada!</strong><br>${$('sel').textContent}.<br>Te enviamos el detalle a ${body.email}. Para cambiarla o anularla escríbenos por <a class="wsp" href="https://wa.me/56988099451">WhatsApp</a>.`, 'ok');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else { if (/disponible/.test(r.error || '')) await cargar(); nota(r.error || 'No pudimos reservar.', 'err'); }
+  } catch (x) { nota('No pudimos conectar. Inténtalo de nuevo o escríbenos por WhatsApp.', 'err'); }
+  btn.disabled = false; btn.textContent = 'Confirmar reserva';
+};
+sv.onchange = cargar;
+cargar();
+</script>
+</body>
+</html>
