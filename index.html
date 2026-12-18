@@ -204,6 +204,34 @@
             border-radius: 2px;
         }
 
+        .atajos-servicios {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0 auto 1rem;
+        }
+
+        .atajo {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+            padding: 1rem 1.6rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+            transition: transform 0.3s;
+        }
+
+        .atajo:hover { transform: translateY(-3px); }
+        .atajo-silla { background: linear-gradient(135deg, #5a7a5a, #7fb27f); }
+        .atajo-particular { background: linear-gradient(135deg, #1b6f73, #36978f); }
+        .grupo-banner { scroll-margin-top: 100px; }
+
+        @media (max-width: 768px) {
+            .atajo { width: 100%; text-align: center; font-size: 1.05rem; }
+        }
+
         .grupo-banner {
             text-align: center;
             color: var(--blanco);
@@ -219,7 +247,7 @@
         }
 
         .grupo-banner-particular {
-            background: linear-gradient(135deg, #6b6b6b, #9a9a9a);
+            background: linear-gradient(135deg, #1b6f73, #36978f);
         }
 
         .grupo-banner-icono {
@@ -358,11 +386,11 @@
         }
 
         .servicio-btn-particular {
-            background: linear-gradient(135deg, #6b6b6b, #9a9a9a) !important;
+            background: linear-gradient(135deg, #1b6f73, #36978f) !important;
         }
 
         .servicio-btn-particular:hover {
-            box-shadow: 0 6px 20px rgba(107, 107, 107, 0.5) !important;
+            box-shadow: 0 6px 20px rgba(27, 111, 115, 0.5) !important;
         }
 
         /* MODAL DE DETALLES DE SERVICIO */
@@ -1240,7 +1268,7 @@
             <p>Para personas, empresas e instituciones en Viña del Mar y Valparaíso</p>
             <p style="font-size: 1.1rem; margin-top: 1rem; opacity: 0.95;">Llevamos bienestar real a hogares, colegios, centros de salud y empresas mediante programas de masoterapia y masaje en silla ergonómica.</p>
             <div class="cta-buttons">
-                <a href="#contacto" class="cta-btn cta-btn-primary">Agendar Ahora</a>
+                <a href="#contacto" class="cta-btn cta-btn-primary">Contacto empresas e instituciones</a>
                 <a href="https://wa.me/56988099451?text=Hola%20VICONFUCH,%20me%20gustaría%20agendar%20un%20masaje" target="_blank" class="cta-btn cta-btn-secondary">Contactar por WhatsApp</a>
             </div>
         </div>
@@ -1249,8 +1277,12 @@
     <!-- SERVICIOS -->
     <section class="servicios-section" id="servicios">
         <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="atajos-servicios">
+            <a href="#grupo-particulares" class="atajo atajo-particular">🛏️ Masajes para particulares</a>
+            <a href="#grupo-empresas" class="atajo atajo-silla">🪑 Masajes para empresas</a>
+        </div>
         
-        <div class="grupo-banner grupo-banner-silla">
+        <div class="grupo-banner grupo-banner-silla" id="grupo-empresas">
             <span class="grupo-banner-icono">🪑</span>
             <h3>Para Instituciones (Silla Ergonómica)</h3>
             <p>Atención a grupos en empresas, colegios, centros de salud y eventos. Servicio solo para instituciones, no para domicilios particulares.</p>
@@ -1266,7 +1298,7 @@
                 <p class="servicio-tipo">Instituciones Educativas</p>
                 <p class="servicio-duracion">⏱️ 45 minutos</p>
                 <p>Protocolo de masaje relajante especializado para trabajadores en establecimientos educacionales (docentes y asistentes de educación).</p>
-                <button class="servicio-precio servicio-btn servicio-btn-silla" onclick="abrirModalServicio('roble')">$15.000 por persona<br><small style="font-size: 0.8rem;">Ver detalles →</small></button>
+                <button class="servicio-precio servicio-btn servicio-btn-silla" onclick="abrirModalServicio('roble')">Ver detalles</button>
             </div>
 
             <div class="servicio-card">
@@ -1274,7 +1306,7 @@
                 <p class="servicio-tipo">Oficinas y Empresas</p>
                 <p class="servicio-duracion">⏱️ 25 minutos</p>
                 <p>Protocolo de masaje relajante creado para aliviar tensiones y agotamiento de la jornada laboral.</p>
-                <button class="servicio-precio servicio-btn servicio-btn-silla" onclick="abrirModalServicio('sauce')">$13.000 por persona<br><small style="font-size: 0.8rem;">Ver detalles →</small></button>
+                <button class="servicio-precio servicio-btn servicio-btn-silla" onclick="abrirModalServicio('sauce')">Ver detalles</button>
             </div>
 
             <div class="servicio-card">
@@ -1282,7 +1314,7 @@
                 <p class="servicio-tipo">Eventos y Ferias</p>
                 <p class="servicio-duracion">⏱️ 15-20 minutos</p>
                 <p>Masaje express para eventos, ferias y actividades especiales.</p>
-                <button class="servicio-precio servicio-btn servicio-btn-silla" onclick="abrirModalServicio('cerezo')">Consulta condiciones<br><small style="font-size: 0.8rem;">Ver detalles →</small></button>
+                <button class="servicio-precio servicio-btn servicio-btn-silla" onclick="abrirModalServicio('cerezo')">Ver detalles<br><small style="font-size: 0.8rem;">Consulta condiciones</small></button>
             </div>
 
             <div class="servicio-card">
@@ -1290,11 +1322,11 @@
                 <p class="servicio-tipo">Bono Instituciones educacionales (4 meses)</p>
                 <p class="servicio-duracion">⏱️ 1 jornada cada 15 días</p>
                 <p>Pack especial de beneficios para instituciones educativas. Una jornada de masajes cada 15 días durante 4 meses.</p>
-                <button class="servicio-precio servicio-btn servicio-btn-silla" onclick="abrirModalServicio('refugio')">$13.000 por persona<br><small style="font-size: 0.8rem;">Ver detalles →</small></button>
+                <button class="servicio-precio servicio-btn servicio-btn-silla" onclick="abrirModalServicio('refugio')">Ver detalles</button>
             </div>
         </div>
 
-        <div class="grupo-banner grupo-banner-particular">
+        <div class="grupo-banner grupo-banner-particular" id="grupo-particulares">
             <span class="grupo-banner-icono">🛏️</span>
             <h3>Para Particulares (Camilla de Masajes)</h3>
             <p>Masaje a domicilio para personas, en la comodidad de tu hogar.</p>
@@ -1305,7 +1337,7 @@
                 <p class="servicio-tipo">Tren Inferior</p>
                 <p class="servicio-duracion">⏱️ 50 minutos</p>
                 <p>Masaje relajante para aliviar cansancio de piernas, caderas y espalda baja.</p>
-                <button class="servicio-precio servicio-btn servicio-btn-particular" onclick="abrirModalServicio('raices')">$30.000<br><small style="font-size: 0.8rem;">Ver detalles →</small></button>
+                <button class="servicio-precio servicio-btn servicio-btn-particular" onclick="abrirModalServicio('raices')">Ver detalles</button>
             </div>
 
             <div class="servicio-card">
@@ -1313,7 +1345,7 @@
                 <p class="servicio-tipo">Tren Superior</p>
                 <p class="servicio-duracion">⏱️ 50 minutos</p>
                 <p>Protocolo masaje relajante enfocado en descargar de tension acumulada en cuello, hombros, brazos y espalda alta.</p>
-                <button class="servicio-precio servicio-btn servicio-btn-particular" onclick="abrirModalServicio('canelo')">$35.000<br><small style="font-size: 0.8rem;">Ver detalles →</small></button>
+                <button class="servicio-precio servicio-btn servicio-btn-particular" onclick="abrirModalServicio('canelo')">Ver detalles</button>
             </div>
 
             <div class="servicio-card">
@@ -1321,7 +1353,7 @@
                 <p class="servicio-tipo">Cuerpo Completo</p>
                 <p class="servicio-duracion">⏱️ 90 minutos</p>
                 <p>Masaje relajante de cuerpo completo pensado en lograr una máxima relajación.</p>
-                <button class="servicio-precio servicio-btn servicio-btn-particular" onclick="abrirModalServicio('alerce')">$45.000<br><small style="font-size: 0.8rem;">Ver detalles →</small></button>
+                <button class="servicio-precio servicio-btn servicio-btn-particular" onclick="abrirModalServicio('alerce')">Ver detalles</button>
             </div>
 
             <div class="servicio-card">
@@ -1329,7 +1361,7 @@
                 <p class="servicio-tipo">Prematrimonial</p>
                 <p class="servicio-duracion">⏱️ 80 minutos</p>
                 <p>Protocolo de masaje relajante, creado para ser una pausa en los preparativos previos de la boda.</p>
-                <button class="servicio-precio servicio-btn servicio-btn-particular" onclick="abrirModalServicio('alamo')">$40.000 por persona<br><small style="font-size: 0.8rem;">Ver detalles →</small></button>
+                <button class="servicio-precio servicio-btn servicio-btn-particular" onclick="abrirModalServicio('alamo')">Ver detalles</button>
             </div>
         </div>
     </section>
@@ -1521,10 +1553,15 @@
             </div>
 
             <form class="contacto-form" onsubmit="enviarFormulario(event)">
-                <h3 style="color: var(--verde-bosque); margin-bottom: 1.5rem;">Solicitar Agendamiento</h3>
+                <h3 style="color: var(--verde-bosque); margin-bottom: 0.4rem;">Formulario para instituciones</h3>
+                <p style="color: var(--plomo); margin-bottom: 1.5rem;">Solicitud de contacto para reunión de coordinación</p>
                 <div class="form-group">
-                    <label for="nombre">Nombre Completo</label>
+                    <label for="nombre">Nombre Contacto</label>
                     <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="cargo">Cargo</label>
+                    <input type="text" id="cargo" name="cargo" required>
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
@@ -1535,18 +1572,18 @@
                     <input type="tel" id="telefono" name="telefono" required>
                 </div>
                 <div class="form-group">
-                    <label for="servicio">Tipo de Servicio</label>
-                    <input type="text" id="servicio" name="servicio" placeholder="Ej: Masaje Roble, Cuerpo Completo..." required>
+                    <label for="institucion">Nombre institución</label>
+                    <input type="text" id="institucion" name="institucion" required>
                 </div>
                 <div class="form-group">
-                    <label for="fecha">Fecha Preferida</label>
-                    <input type="date" id="fecha" name="fecha" required>
+                    <label for="servicio">Tipo de Servicio o masaje solicitado</label>
+                    <input type="text" id="servicio" name="servicio" placeholder="Ej: Masaje Roble, Sauce, Cerezo..." required>
                 </div>
                 <div class="form-group">
                     <label for="mensaje">Mensaje</label>
-                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntame más detalles..."></textarea>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Indique acá fechas y horarios disponibles para concretar una visita para coordinar detalles."></textarea>
                 </div>
-                <button type="submit" class="form-submit">Contacta o Cotiza</button>
+                <button type="submit" class="form-submit">Enviar</button>
             </form>
         </div>
     </section>
@@ -1644,9 +1681,93 @@
 
                 <div class="modal-cta">
                     <a href="https://wa.me/56988099451?text=Hola%20VICONFUCH,%20me%20interesa%20agendar%20el%20masaje%20Roble%20para%20mi%20instituci%C3%B3n" target="_blank" class="modal-cta-btn modal-cta-btn-primary">
-                        💬 Agendar por WhatsApp
+                        💬 Consultas por WhatsApp
                     </a>
                     <a href="#contacto" class="modal-cta-btn modal-cta-btn-secondary" onclick="cerrarModalServicio('roble')">
+                        ✉️ Contacta o Cotiza
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SERVICIO REFUGIO ROBLE -->
+    <div id="modalRefugio" class="modal-servicio">
+        <div class="modal-servicio-content">
+            <div class="modal-servicio-header">
+                <span class="modal-servicio-close" onclick="cerrarModalServicio('refugio')">&times;</span>
+                <h2>🌲 Bono Refugio Roble</h2>
+                <p>Bono de 4 meses de Masaje en Silla para Instituciones Educativas</p>
+            </div>
+            <div class="modal-servicio-body">
+                
+                <div class="modal-section">
+                    <h3>📋 ¿Qué realizamos?</h3>
+                    <ul>
+                        <li>Preparamos el espacio con aromaterapia y música relajante</li>
+                        <li>Entrevista para evaluar las condiciones de la persona y direccionar el masaje a sus necesidades</li>
+                        <li>Masaje de Relajación en silla entre 30 y 40 minutos</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>✨ Principales beneficios</h3>
+                    <ul>
+                        <li><strong>Reducción del estrés y tensión</strong> acumulada en el trabajo</li>
+                        <li><strong>Mejoras en estados de ánimo y concentración</strong> del personal</li>
+                        <li><strong>Previene</strong> la aparición de problemas de salud relacionados con la tensión</li>
+                        <li><strong>Mejora el ambiente de trabajo</strong>, incrementa la moral y el compromiso del personal con el establecimiento</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>📅 ¿Cómo funciona el bono?</h3>
+                    <ul>
+                        <li>Una jornada de masajes cada 15 días durante 4 meses</li>
+                        <li>Pack especial de beneficios para instituciones educativas</li>
+                    </ul>
+                </div>
+
+                <div class="modal-costo">
+                    $13.000 por persona, por jornada
+                </div>
+
+                <div class="modal-section">
+                    <h3>⏰ ¿Cómo es una jornada?</h3>
+                    <div class="modal-horarios">
+                        <p><strong>Jornada AM (Ejemplo):</strong></p>
+                        <p>08:20 - Llegada</p>
+                        <p>08:25 - Instalación, implementación y coordinación local</p>
+                        <p>08:30 - Inicio de jornada</p>
+                        <br>
+                        <p><strong>Sesiones disponibles:</strong></p>
+                        <p>1. 08:30 – 09:15  |  2. 09:15 – 10:00</p>
+                        <p>3. 10:15 – 11:00  |  4. 11:00 – 11:45</p>
+                        <p>5. 12:00 – 12:45  |  6. 12:45 – 13:30</p>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>✅ ¿Qué se requiere?</h3>
+                    <ul>
+                        <li>Un lugar que le permita al personal sentir que es un espacio y tiempo que el establecimiento le entrega para su cuidado</li>
+                        <li>Acceso a conexión eléctrica</li>
+                        <li>Acceso a servicios sanitarios</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>💡 ¿Por qué elegir el Refugio Roble?</h3>
+                    <p style="color: var(--plomo); font-size: 1.05rem; line-height: 1.8;">
+                        El Refugio Roble es el masaje Roble en formato de bono, especialmente diseñado para <strong>personal de establecimientos educacionales</strong>. No ofrecemos "pausas activas", llevamos el <strong>bienestar real y tangible</strong> que tu personal necesita. Dale otra visión al cuidado personal y <strong>potencia el ambiente laboral</strong> de tu establecimiento.
+                     Sostener la actividad durante todo el semestre académico transmite una convicción clara: la institución se preocupa por su personal y lo cuida de manera constante, no solo en una ocasión.</p>
+                </div>
+
+                <div class="modal-cta">
+                    <a href="https://wa.me/56988099451?text=Hola%20VICONFUCH,%20me%20interesa%20agendar%20el%20bono%20Refugio%20Roble%20para%20mi%20instituci%C3%B3n" target="_blank" class="modal-cta-btn modal-cta-btn-primary">
+                        💬 Consultas por WhatsApp
+                    </a>
+                    <a href="#contacto" class="modal-cta-btn modal-cta-btn-secondary" onclick="cerrarModalServicio('refugio')">
                         ✉️ Contacta o Cotiza
                     </a>
                 </div>
@@ -1720,7 +1841,7 @@
 
                 <div class="modal-cta">
                     <a href="https://wa.me/56988099451?text=Hola%20VICONFUCH,%20me%20interesa%20agendar%20el%20masaje%20Cerezo%20para%20mi%20evento" target="_blank" class="modal-cta-btn modal-cta-btn-primary">
-                        💬 Agendar por WhatsApp
+                        💬 Consultas por WhatsApp
                     </a>
                     <a href="#contacto" class="modal-cta-btn modal-cta-btn-secondary" onclick="cerrarModalServicio('cerezo')">
                         ✉️ Contacta o Cotiza
@@ -1797,7 +1918,7 @@
 
                 <div class="modal-cta">
                     <a href="https://wa.me/56988099451?text=Hola%20VICONFUCH,%20me%20interesa%20agendar%20el%20masaje%20Sauce%20para%20mi%20empresa" target="_blank" class="modal-cta-btn modal-cta-btn-primary">
-                        💬 Agendar por WhatsApp
+                        💬 Consultas por WhatsApp
                     </a>
                     <a href="#contacto" class="modal-cta-btn modal-cta-btn-secondary" onclick="cerrarModalServicio('sauce')">
                         ✉️ Contacta o Cotiza
@@ -1859,10 +1980,7 @@
                 <div class="modal-cta">
                     <a href="reservar.html?servicio=raices" class="modal-cta-btn modal-cta-btn-primary">📅 Reservar hora</a>
                     <a href="https://wa.me/56988099451?text=Hola%20VICONFUCH,%20me%20interesa%20agendar%20el%20masaje%20Raices" target="_blank" class="modal-cta-btn modal-cta-btn-primary">
-                        💬 Agendar por WhatsApp
-                    </a>
-                    <a href="#contacto" class="modal-cta-btn modal-cta-btn-secondary" onclick="cerrarModalServicio('raices')">
-                        ✉️ Contacta o Cotiza
+                        💬 Consultas por WhatsApp
                     </a>
                 </div>
             </div>
@@ -1921,10 +2039,7 @@
                 <div class="modal-cta">
                     <a href="reservar.html?servicio=canelo" class="modal-cta-btn modal-cta-btn-primary">📅 Reservar hora</a>
                     <a href="https://wa.me/56988099451?text=Hola%20VICONFUCH,%20me%20interesa%20agendar%20el%20masaje%20Canelo" target="_blank" class="modal-cta-btn modal-cta-btn-primary">
-                        💬 Agendar por WhatsApp
-                    </a>
-                    <a href="#contacto" class="modal-cta-btn modal-cta-btn-secondary" onclick="cerrarModalServicio('canelo')">
-                        ✉️ Contacta o Cotiza
+                        💬 Consultas por WhatsApp
                     </a>
                 </div>
             </div>
@@ -1984,10 +2099,7 @@
                 <div class="modal-cta">
                     <a href="reservar.html?servicio=alerce" class="modal-cta-btn modal-cta-btn-primary">📅 Reservar hora</a>
                     <a href="https://wa.me/56988099451?text=Hola%20VICONFUCH,%20me%20interesa%20agendar%20el%20masaje%20Alerce" target="_blank" class="modal-cta-btn modal-cta-btn-primary">
-                        💬 Agendar por WhatsApp
-                    </a>
-                    <a href="#contacto" class="modal-cta-btn modal-cta-btn-secondary" onclick="cerrarModalServicio('alerce')">
-                        ✉️ Contacta o Cotiza
+                        💬 Consultas por WhatsApp
                     </a>
                 </div>
             </div>
@@ -2051,10 +2163,7 @@
 
                 <div class="modal-cta">
                     <a href="https://wa.me/56988099451?text=Hola%20VICONFUCH,%20me%20interesa%20agendar%20el%20masaje%20Alamo%20para%20mi%20boda" target="_blank" class="modal-cta-btn modal-cta-btn-primary">
-                        💬 Agendar por WhatsApp
-                    </a>
-                    <a href="#contacto" class="modal-cta-btn modal-cta-btn-secondary" onclick="cerrarModalServicio('alamo')">
-                        ✉️ Contacta o Cotiza
+                        💬 Consultas por WhatsApp
                     </a>
                 </div>
             </div>
@@ -2122,17 +2231,19 @@
             const email = document.getElementById('email').value;
             const telefono = document.getElementById('telefono').value;
             const servicio = document.getElementById('servicio').value;
-            const fecha = document.getElementById('fecha').value;
+            const cargo = document.getElementById('cargo').value;
+            const institucion = document.getElementById('institucion').value;
             const mensaje = document.getElementById('mensaje').value;
 
             // Crear mailto con los datos del formulario
-            const asunto = `Solicitud de Agendamiento - ${servicio}`;
+            const asunto = `Solicitud de contacto - ${institucion} - ${servicio}`;
             const cuerpo = `
-Nombre: ${nombre}
+Nombre contacto: ${nombre}
+Cargo: ${cargo}
+Institución: ${institucion}
 Email: ${email}
 Teléfono: ${telefono}
-Servicio: ${servicio}
-Fecha Preferida: ${fecha}
+Servicio o masaje solicitado: ${servicio}
 Mensaje: ${mensaje}
 
 ---
@@ -2145,7 +2256,7 @@ Solicitud recibida desde: viconfuch.cl
             // Limpiar formulario
             document.querySelector('.contacto-form').reset();
             
-            alert('Se abrirá tu cliente de email con la solicitud lista. ¡Envíala para completar tu agendamiento!');
+            alert('Se abrirá tu cliente de email con la solicitud lista. ¡Envíala para completar tu solicitud de contacto!');
         }
 
         // Smooth scroll para los enlaces
